@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "language": "en-US",
+  "preset": "engineering",
+  "domains": ["backend", "frontend", "ai", "infra", "security", "product"],
+  "git": {
+    "strategy": "commit-push"
+  },
+  "initialized_at": "2026-07-07",
+  "initialized_by": "init@agent"
+}

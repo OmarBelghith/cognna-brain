@@ -1,0 +1,33 @@
+# WHITELIST MODE — ignore everything at the root by default.
+# Only vault knowledge files are tracked. Code repos (backend/, frontend/, ...)
+# are their own git repositories and MUST stay out of this vault repo.
+# Credential files (gcsm-access.json, bq_access.json, gcs-access.json,
+# identity-toolkit-access.json, ...) are ignored by the catch-all below —
+# never add an un-ignore rule for *.json at the root.
+/*
+
+# Vault entity directories
+!/actors/
+!/people/
+!/teams/
+!/topics/
+!/discussions/
+!/projects/
+!/fleeting/
+
+# Vault + Obsidian config
+!/.bedrock/
+!/.obsidian/
+/.obsidian/workspace.json
+/.obsidian/workspace-mobile.json
+/.obsidian/plugins/
+
+# Root files
+!/.gitignore
+!/CLAUDE.md
+!/README.md
+!/bootstrap-claude-setup.sh
+
+# Never track secrets anywhere, even inside tracked dirs
+**/*access*.json
+**/.env

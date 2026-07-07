@@ -1,0 +1,16 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "strictLineBreaks": false,
+  "showFrontmatter": true,
+  "userIgnoreFilters": [
+    "backend/",
+    "frontend/",
+    "cognna_ai/",
+    "platform/",
+    "auth-service/",
+    "demo/",
+    "argocd-deployment/",
+    "Cloud-IaC-Terraform/"
+  ]
+}
