@@ -40,7 +40,10 @@ echo "==> Ingestion dependencies (needed only for /bedrock:learn)"
 if [ "${INSTALL_DEPS:-0}" = "1" ]; then
   command -v pipx >/dev/null 2>&1 || { echo "pipx missing — install via 'brew install pipx'"; exit 1; }
   pipx install graphifyy || true
-  pipx install docling || true
+  # docling: pyarrow lacks wheels on some Python versions — fall back to 3.12 if default fails.
+  pipx install docling || pipx install docling --python "$(command -v python3.12 || echo /usr/local/opt/python@3.12/bin/python3.12)" --force || true
+  # Intel Macs only: torch is capped at 2.2.2 there, which needs numpy<2.
+  if [ "$(uname -sm)" = "Darwin x86_64" ]; then pipx inject docling "numpy<2" --force || true; fi
   (cd "$VAULT_DIR" && graphify install) || true
 else
   echo "    Skipped. Re-run with INSTALL_DEPS=1 ./bootstrap-claude-setup.sh to install graphifyy + docling."
